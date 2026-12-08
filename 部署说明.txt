@@ -1,0 +1,49 @@
+s2arm.cn 站点包
+=====================================
+
+上传方式（宝塔）
+  1. 网站 → 找到 s2arm.cn → 文件 → 进入根目录（一般是 /www/wwwroot/s2arm.cn）
+  2. 上传本压缩包 → 解压 → 全部覆盖
+  3. 确认根目录下能看到 index.html 与 assets 文件夹
+
+宝塔上还要做三件事
+  1. 伪静态/配置文件里加一行（让 404 页生效）：
+       error_page 404 /404.html;
+  2. 静态资源缓存，在配置文件里加：
+       location ^~ /assets/ { expires 30d; }
+  3. 部署 HTTPS 证书并开启「强制 HTTPS」
+
+上传后逐个检查
+  https://s2arm.cn/                    首页
+  https://s2arm.cn/sitemap.xml         能看到 <urlset> 标签
+  https://s2arm.cn/robots.txt          最后一行是 Sitemap:
+  https://s2arm.cn/go/download/        3 秒内跳到夸克网盘
+  https://s2arm.cn/不存在的地址         出现品牌 404 页
+
+需要替换的地方
+  · 联系邮箱：contact@s2arm.cn 是占位，在 contact.html、report.html、
+    privacy.html、terms.html 里各出现一次，按需替换
+  · 下载地址：go/download/index.html 里的夸克链接
+  · 首页两条「留言」为示例文案，上线前替换成真实留言
+  · 三篇文章里的运行结论基于公开 issue，产品迭代后请同步更新日期
+
+页面清单
+  index.html      首页
+  docs.html       使用教程（11 节）
+  devices.html    设备要求
+  faq.html        问题排查
+  emulator.html   S2Arm 是模拟器吗
+  compat.html     实测数据
+  changelog.html  版本记录
+  blog.html       文章列表
+  zelda-botw.html 塞尔达 荒野之息 运行状态
+  it-takes-two.html 双人成行 双人玩法
+  s2arm-070.html  0.7.0 更新解读
+  privacy.html    隐私政策
+  terms.html      使用条款
+  contact.html    联系我们
+  report.html     投诉与版权（带表单）
+  404.html        404 页
+  go/download/    下载中转页
+  robots.txt / sitemap.xml / favicon.ico
+  assets/         css · js · 图片

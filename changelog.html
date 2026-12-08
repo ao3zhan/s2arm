@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2Arm - 版本记录：0.7.0 安卓开放</title>
+<meta name="description" content="S2Arm 版本记录：0.7.0 安卓 Beta 首次开放，0.6.0 一个 App 装所有游戏与即时快照，含 0.6.13、0.6.11 已知问题与升级路径。">
+<meta name="theme-color" content="#ffffff">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://s2arm.cn/changelog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="S2Arm">
+<meta property="og:title" content="S2Arm - 版本记录：0.7.0 安卓开放">
+<meta property="og:description" content="S2Arm 版本记录：0.7.0 安卓 Beta 首次开放，0.6.0 一个 App 装所有游戏与即时快照，含 0.6.13、0.6.11 已知问题与升级路径。">
+<meta property="og:url" content="https://s2arm.cn/changelog.html">
+<meta property="og:image" content="https://s2arm.cn/assets/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="assets/images/site-icon.svg">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon.png">
+<link rel="apple-touch-icon" href="assets/images/favicon.png">
+<link rel="stylesheet" href="assets/css/site.css?v=18">
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="assets/images/site-icon.svg" alt="S2Arm" width="28" height="28"><b>S2Arm</b></a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">排查</a>
+      <a href="compat.html">实测数据</a>
+      <a href="changelog.html" class="on">版本记录</a>
+      <a href="blog.html">文章</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="drawer">
+      <span class="bars"><span></span><span></span><span></span></span><span class="t">菜单</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-mask" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="drawer-head">
+      <b>导航</b>
+      <button class="drawer-close" type="button" aria-label="关闭菜单" data-close>×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">排查</a>
+      <a href="compat.html">实测数据</a>
+      <a href="changelog.html" class="on">版本记录</a>
+      <a href="blog.html">文章</a>
+    </nav>
+    <a class="btn primary drawer-dl" href="go/download/">下载启动器</a>
+    <p class="drawer-note">0.7.0 · 免费开源 · 游戏与密钥自备</p>
+  </aside>
+</div>
+
+<main class="wrap article">
+<span class="crumb"><a href="index.html">首页</a> / 版本记录</span>
+<h1>版本记录</h1>
+<p class="meta">按发布时间倒序 · 只记功能与影响</p>
+
+<h2>0.7.0：安卓首次开放</h2>
+<p>核心是安卓（Beta）第一次开放，形态和 iPhone 一致：手机上只装一次通用 S2Arm 安卓 App，每款游戏在 Mac 或 Windows 启动器里导出时选「安卓」，得到同一次出包的两个文件 <code>.s2arm</code> 和 <code>.img</code>。</p>
+<ul>
+  <li>安卓支持范围：骁龙 8+ Gen 1 及以上、天玑 9000 及以上，Android 14 及以上。</li>
+  <li>即时存档恢复更稳，0.6.13 遗留的两个已知问题都已修好。</li>
+  <li>一批 Switch 2 游戏「开局即退」已修。</li>
+  <li>0.6.11 起可编程混合让部分画面的 GPU 时间多出数倍，这一版已根修。</li>
+  <li>内存紧的设备更不容易被系统结束进程。</li>
+  <li>Mac 增加游戏内金手指面板。</li>
+</ul>
+
+<h2>0.6.0：一个 App 装下所有游戏</h2>
+<p>从这一版起，手机上只装一次 S2Arm，之后游戏一款一款推进去。S2Arm 更新、续签都不用重装游戏，存档也都在。</p>
+<h3>即时快照</h3>
+<p>不用等游戏自己的存档点。游戏里轻点右上角的 ◉，当下这一刻就被存下来；长按它，选「回到上次存下的这一刻」就回去。每款游戏只留最新的一份，快照只在那台设备上有效。</p>
+<h3>一个文件，换台设备接着玩</h3>
+<p>每款游戏可以导出成 <code>.s2arm</code> 文件，放到另一台设备导入就能玩，手机会自己完成签名。</p>
+<h3>着色器全覆盖</h3>
+<p>推游戏时就把要用的着色器备好，第一次进新场景不再卡一下。历史失败的 26,809 个样本中，除 278 个损坏输入外，26,531 个现在全部能编出（口径见<a href="compat.html">实测数据</a>）。</p>
+<h3>修复与性能</h3>
+<p>0.5.0 之后合入 344 项修复、处理 156 条玩家反馈、合入 126 份社区 PR；延迟光照场景 GPU 渲染耗时下降 50%，大型游戏出包内存峰值下降 35%。</p>
+
+<h2>0.6.13 与 0.6.11</h2>
+<ul>
+  <li><strong>0.6.11</strong>：可编程混合的实现让部分画面的 GPU 时间多出数倍，是性能退化的源头，在 0.7.0 里根修。</li>
+  <li><strong>0.6.13</strong>：即时存档恢复有两个已知问题，在 0.7.0 修好。</li>
+</ul>
+
+<h2>0.5.0</h2>
+<p>0.5 时期是「每款游戏一个 App」的形态，Mac 上用 Xcode 里的账号签名。从 0.5 升级到 0.6 及以上不需要重新出包，但需要在 S2Arm 里重新登录一次 Apple ID，并在启动器里把旧游戏各更新一次。</p>
+
+<h2>下游深度方案</h2>
+<p>S2Arm 认得出有社区深度移植的游戏：导出时会弹一页说明，你可以改用下游项目的方案（导入、出包、装机仍在 S2Arm 里点按钮完成，底层换成下游项目的实现），也可以照常用原版方案。目前登记的有 D2R-Mobile（iPhone / iPad，iOS 26 起，安卓与鸿蒙接入中）。</p>
+
+<div class="rel"><h3>相关</h3><a href="compat.html">实测数据</a><a href="docs.html">使用教程</a><a href="faq.html">问题排查</a></div>
+</main>
+
+<footer>
+  <div class="wrap foot-grid2">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><img src="assets/images/site-icon.svg" alt="S2Arm" width="26" height="26"><b>S2Arm</b></a>
+      <p>把你自己合法持有的 Switch 游戏重新编译成原生 ARM64，在 iPhone、iPad、Mac 与安卓上直接运行。</p>
+    </div>
+    <div class="foot-col">
+      <h4>产品</h4>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="compat.html">实测数据</a>
+      <a href="emulator.html">是模拟器吗</a>
+      <a href="changelog.html">版本记录</a>
+      <a href="blog.html">文章</a>
+    </div>
+    <div class="foot-col">
+      <h4>支持</h4>
+      <a href="faq.html">问题排查</a>
+      <a href="report.html">投诉与版权</a>
+      <a href="contact.html">联系我们</a>
+      <a href="https://github.com/jhaizhou-ops/S2Arm" rel="nofollow noopener" target="_blank">GitHub 仓库</a>
+    </div>
+    <div class="foot-col">
+      <h4>条款</h4>
+      <a href="privacy.html">隐私政策</a>
+      <a href="terms.html">使用条款</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="disclaim">S2Arm 免费开源，不接受捐赠；任何收费下载或「代装服务」都与项目无关。软件本身不附带游戏、密钥或系统固件，需要你自备合法持有的游戏与密钥。Nintendo Switch 为任天堂的商标，本站与任天堂无任何关联。© 2026 s2arm.cn</p>
+  </div>
+</footer>
+<div class="fab-stack">
+  <button class="fab to-top" id="to-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  </button>
+  <a class="fab fab-report" href="report.html" aria-label="投诉与版权" title="投诉与版权">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  </a>
+</div>
+<script src="assets/js/app.js?v=8" defer></script>
+</body>
+</html>

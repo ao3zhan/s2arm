@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2Arm - 塞尔达 荒野之息 运行现状</title>
+<meta name="description" content="《塞尔达传说 荒野之息》在 S2Arm 上的已知问题汇总：0.6.1 回归掉帧、iPhone 陀螺仪失效、出包耗时，以及现阶段值不值得试的判断。">
+<meta name="theme-color" content="#ffffff">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://s2arm.cn/zelda-botw.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="S2Arm">
+<meta property="og:title" content="S2Arm - 塞尔达 荒野之息 运行现状">
+<meta property="og:description" content="《塞尔达传说 荒野之息》在 S2Arm 上的已知问题汇总：0.6.1 回归掉帧、iPhone 陀螺仪失效、出包耗时，以及现阶段值不值得试的判断。">
+<meta property="og:url" content="https://s2arm.cn/zelda-botw.html">
+<meta property="og:image" content="https://s2arm.cn/assets/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="assets/images/site-icon.svg">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon.png">
+<link rel="apple-touch-icon" href="assets/images/favicon.png">
+<link rel="stylesheet" href="assets/css/site.css?v=18">
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="assets/images/site-icon.svg" alt="S2Arm" width="28" height="28"><b>S2Arm</b></a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">排查</a>
+      <a href="compat.html">实测数据</a>
+      <a href="changelog.html">版本记录</a>
+      <a href="blog.html" class="on">文章</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="drawer">
+      <span class="bars"><span></span><span></span><span></span></span><span class="t">菜单</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-mask" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="drawer-head">
+      <b>导航</b>
+      <button class="drawer-close" type="button" aria-label="关闭菜单" data-close>×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">排查</a>
+      <a href="compat.html">实测数据</a>
+      <a href="changelog.html">版本记录</a>
+      <a href="blog.html" class="on">文章</a>
+    </nav>
+    <a class="btn primary drawer-dl" href="go/download/">下载启动器</a>
+    <p class="drawer-note">0.7.0 · 免费开源 · 游戏与密钥自备</p>
+  </aside>
+</div>
+
+<main class="wrap article">
+<span class="crumb"><a href="index.html">首页</a> / <a href="blog.html">文章</a> / 塞尔达 荒野之息</span>
+<h1>在 S2Arm 上跑《塞尔达传说 荒野之息》：现状与问题</h1>
+<p class="meta">更新于 2026 年 12 月 · 依据公开 issue 汇总，非本站实测</p>
+
+<p>S2Arm 把 Switch 游戏编译成原生程序，在 iPhone、iPad、Mac 与安卓上运行；游戏本体与密钥由你自己准备。荒野之息是被问得最多的一款。结论先说：<strong>能出包、能进游戏，但有几个已知问题还在处理</strong>，主要是帧率回落和陀螺仪。下面把目前公开能查到的状态按条列清楚，你自己判断值不值得折腾。</p>
+
+<h2>目前已知的四个问题</h2>
+
+<h3>1. 0.6.1 之后掉到 26 帧（回归问题）</h3>
+<p>公开反馈里最严重的一条：iPhone 15 Pro Max、iOS 26 上，0.5.8 升级到 0.6.1 后帧率掉到 26 帧左右，三分钟进热状态，音频还会反复重启。</p>
+<p>这是典型的<strong>回归</strong>——不是这款游戏一直跑不好，而是某个版本引入的退化。回归类问题通常比「一直不支持」好解决，因为对比两个版本的差异就能定位。目前状态是在处理。</p>
+
+<h3>2. iPhone 上陀螺仪失效</h3>
+<p>有反馈说同一个手柄在 Mac 上陀螺仪正常，接 iPhone 就失效。这类输入映射问题不影响主线推进，但影响射箭和神庙里的体感解谜。</p>
+
+<h3>3. 手柄与体感</h3>
+<p>荒野之息对体感有一批必须用到的场景（部分神庙、瞄准）。如果你打算用触屏玩，建议先确认体感映射是否满足你的进度需要，否则可能卡在某个神庙。</p>
+
+<h3>4. 出包时间</h3>
+<p>这款游戏体积不小，着色器数量决定了出包要等多久。参考公开数据：17.5 GB、两万七千个着色器的游戏，在 M3 MacBook Air 上出包约 34 分钟。荒野之息属于需要预留半小时级别耐心的量级。</p>
+
+<h2>值得注意的正面进展</h2>
+<p>0.7.0 修了一批「开局即退」的 Switch 2 游戏，也根修了 0.6.11 引入的可编程混合性能退化（部分画面的 GPU 时间曾多出数倍）。这类底层修复通常会让多款游戏一起受益，包括荒野之息这种画面复杂的作品。</p>
+
+<h2>要不要试？给你三个判断</h2>
+<ul>
+  <li><strong>想完整体验主线</strong>：现阶段不建议。26 帧加发热降频，体验和实机差得远。</li>
+  <li><strong>想试试新玩法、随便逛逛</strong>：可以，出包一次，进去跑跑地图看看画面，成本是半小时等包。</li>
+  <li><strong>只想看能不能跑</strong>：别为它单独折腾，先拿一款着色器少的游戏验证整条链路（出包 → 签名 → 安装 → 进入），跑通了再上大游戏。</li>
+</ul>
+
+<div class="note">以上信息来自公开 issue（#1842 掉帧回归、#2142 陀螺仪），不是本站实测数据。想看最新的处理进度，去项目仓库搜这两个编号。</div>
+
+<h2>出包前先确认三件事</h2>
+<ul>
+  <li>你的设备满足要求：iPhone / iPad 需 iOS 18 起，Mac 需 Apple 芯片与 macOS 15 起。<a href="devices.html">完整要求</a></li>
+  <li>游戏是 64 位版本，本体、更新和 DLC 放在同一个文件夹里一次导入。</li>
+  <li>出包期间别关启动器，中断要重来。</li>
+</ul>
+<p>整个流程的每一步写在<a href="docs.html">使用教程</a>里，遇到报错先查<a href="faq.html">问题排查</a>。</p>
+
+<div class="rel"><h3>相关</h3><a href="blog.html">全部文章</a><a href="docs.html">使用教程</a><a href="compat.html">实测数据</a><a href="emulator.html">是模拟器吗</a></div>
+</main>
+
+<footer>
+  <div class="wrap foot-grid2">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><img src="assets/images/site-icon.svg" alt="S2Arm" width="26" height="26"><b>S2Arm</b></a>
+      <p>把你自己合法持有的 Switch 游戏重新编译成原生 ARM64，在 iPhone、iPad、Mac 与安卓上直接运行。</p>
+    </div>
+    <div class="foot-col">
+      <h4>产品</h4>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="compat.html">实测数据</a>
+      <a href="emulator.html">是模拟器吗</a>
+      <a href="changelog.html">版本记录</a>
+      <a href="blog.html">文章</a>
+    </div>
+    <div class="foot-col">
+      <h4>支持</h4>
+      <a href="faq.html">问题排查</a>
+      <a href="report.html">投诉与版权</a>
+      <a href="contact.html">联系我们</a>
+      <a href="https://github.com/jhaizhou-ops/S2Arm" rel="nofollow noopener" target="_blank">GitHub 仓库</a>
+    </div>
+    <div class="foot-col">
+      <h4>条款</h4>
+      <a href="privacy.html">隐私政策</a>
+      <a href="terms.html">使用条款</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="disclaim">S2Arm 免费开源，不接受捐赠；任何收费下载或「代装服务」都与项目无关。软件本身不附带游戏、密钥或系统固件，需要你自备合法持有的游戏与密钥。Nintendo Switch 为任天堂的商标，本站与任天堂无任何关联。© 2026 s2arm.cn</p>
+  </div>
+</footer>
+<div class="fab-stack">
+  <button class="fab to-top" id="to-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  </button>
+  <a class="fab fab-report" href="report.html" aria-label="投诉与版权" title="投诉与版权">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  </a>
+</div>
+<script src="assets/js/app.js?v=8" defer></script>
+</body>
+</html>

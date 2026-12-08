@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /go/download/
+
+Sitemap: https://s2arm.cn/sitemap.xml

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2Arm - 是模拟器吗？和 Switch 模拟器的区别</title>
+<meta name="description" content="S2Arm 不是传统意义的 Switch 模拟器，而是把游戏静态重编译成原生 ARM64 的运行器。对比两者在翻译开销、着色器预编、兼容性与设备要求上的差别。">
+<meta name="theme-color" content="#ffffff">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://s2arm.cn/emulator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="S2Arm">
+<meta property="og:title" content="S2Arm - 是模拟器吗？和 Switch 模拟器的区别">
+<meta property="og:description" content="S2Arm 不是传统意义的 Switch 模拟器，而是把游戏静态重编译成原生 ARM64 的运行器。对比两者在翻译开销、着色器预编、兼容性与设备要求上的差别。">
+<meta property="og:url" content="https://s2arm.cn/emulator.html">
+<meta property="og:image" content="https://s2arm.cn/assets/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="assets/images/site-icon.svg">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon.png">
+<link rel="apple-touch-icon" href="assets/images/favicon.png">
+<link rel="stylesheet" href="assets/css/site.css?v=18">
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="assets/images/site-icon.svg" alt="S2Arm" width="28" height="28"><b>S2Arm</b></a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">排查</a>
+      <a href="compat.html">实测数据</a>
+      <a href="changelog.html">版本记录</a>
+      <a href="blog.html">文章</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="drawer">
+      <span class="bars"><span></span><span></span><span></span></span><span class="t">菜单</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-mask" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="drawer-head">
+      <b>导航</b>
+      <button class="drawer-close" type="button" aria-label="关闭菜单" data-close>×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">排查</a>
+      <a href="compat.html">实测数据</a>
+      <a href="changelog.html">版本记录</a>
+      <a href="blog.html">文章</a>
+    </nav>
+    <a class="btn primary drawer-dl" href="go/download/">下载启动器</a>
+    <p class="drawer-note">0.7.0 · 免费开源 · 游戏与密钥自备</p>
+  </aside>
+</div>
+
+<main class="wrap article">
+<span class="crumb"><a href="index.html">首页</a> / S2Arm 是模拟器吗</span>
+<h1>S2Arm 是模拟器吗？</h1>
+<p class="meta">对应版本 0.7.0 · 更新于 2026 年 12 月</p>
+
+<p><strong>严格说，不是。</strong>S2Arm 走的是静态重编译（static recompilation）路线：出包时就把游戏的机器码整体改写成原生 ARM64，之后在手机上执行的是编译好的原生程序，运行时不再逐条翻译指令。</p>
+<p>但功能上，你确实是在 iPhone、iPad、Mac 和安卓上玩 Switch 游戏。所以很多人直接搜「S2Arm 模拟器」——这个词也搜得到这一页，我们就把区别说清楚。</p>
+
+<h2>两种做法差在哪</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>对比项</th><th>传统模拟器</th><th>S2Arm（静态重编译）</th></tr></thead>
+<tbody>
+<tr><td>执行方式</td><td>运行时逐条翻译指令，再交给 CPU 执行</td><td>出包时一次性编译成原生代码，运行时直接执行</td></tr>
+<tr><td>翻译开销</td><td>持续存在，靠缓存和优化稀释</td><td>出包后没有这部分开销</td></tr>
+<tr><td>着色器</td><td>第一次遇到新场景现编，容易卡一下</td><td>出包时预编译，第一次进新场景不卡（需电脑连手机推送）</td></tr>
+<tr><td>准备时间</td><td>装上就能玩</td><td>要先在电脑上出包，几分钟到几十分钟不等</td></tr>
+<tr><td>占用空间</td><td>只有模拟器本体 + 游戏</td><td>多一份出包后的程序，可在「释放空间」里管理</td></tr>
+<tr><td>兼容性</td><td>覆盖广，靠版本迭代修</td><td>依赖出包是否成功，32 位游戏不支持</td></tr>
+<tr><td>更新维护</td><td>换模拟器版本可能影响已有存档</td><td>换 S2Arm 版本不用重装游戏，存档留着</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>为什么这个区别值得在意</h2>
+<p>不是名词之争，它直接影响三件你能感觉到的事：</p>
+<ul>
+  <li><strong>帧率稳不稳</strong>：翻译开销是持续成本，省掉它在同一颗芯片上意味着更多预算留给画面。实测里，延迟光照场景的 GPU 渲染耗时在优化后下降了 50%。</li>
+  <li><strong>第一次进新场景卡不卡</strong>：模拟器常见的那种「进新地图顿一下」，是着色器现编；S2Arm 在出包阶段就把着色器准备好。</li>
+  <li><strong>更新会不会弄丢存档</strong>：模拟器换版本经常要迁移存档；S2Arm 的手机端是一个 App 装所有游戏，更新 App 不动游戏数据。</li>
+</ul>
+
+<h2>什么情况反而该用模拟器</h2>
+<p>不说清楚就是耍流氓。下面这些情况，传统模拟器更合适：</p>
+<ul>
+  <li>游戏是 32 位的，或者需要 36 位地址空间——这两类 S2Arm 在架构上就不支持。</li>
+  <li>你手边没有 Mac 或 Windows 电脑，只想装上就玩。</li>
+  <li>游戏冷门，社区没验证过能不能出包，你不想花半小时试。</li>
+  <li>你只偶尔玩一次，不值得为它走一遍出包流程。</li>
+</ul>
+
+<h2>什么情况 S2Arm 更合适</h2>
+<ul>
+  <li>你有一台 Apple 芯片的 Mac 或一台 Windows 电脑，愿意花几分钟出包。</li>
+  <li>常玩的那几款游戏，你想要稳定帧率和「第一次进场景不卡」。</li>
+  <li>你希望手机上一个 App 管所有游戏，更新时不用重装。</li>
+  <li>你在意即时快照这类功能——不等游戏自己的存档点，随时存下当下这一刻。</li>
+</ul>
+
+<h2>三个常见误解</h2>
+<h3>「不是模拟器 = 不用游戏文件」</h3>
+<p>错。S2Arm 仍然需要你自己合法持有的游戏本体、更新和 DLC，以及你自己的密钥。编译只是换了一种执行方式，游戏内容还是你的那份。</p>
+<h3>「不是模拟器 = 一定更快」</h3>
+<p>不一定。省掉翻译开销是结构性优势，但最终帧率还取决于游戏本身、芯片型号和散热。手机持续高负载会降频，这是硬件策略，任何方案都躲不掉。</p>
+<h3>「不是模拟器 = 兼容性更好」</h3>
+<p>恰恰相反。模拟器靠迭代能覆盖更多游戏；S2Arm 依赖出包成功，32 位游戏直接不支持。我们公开了 211 款游戏的普查结果和 95% 的一次出包成功率，剩下的 5% 就是它的边界。</p>
+
+<h2>一句话总结</h2>
+<p>S2Arm 是「把你自己的 Switch 游戏编译成原生程序来跑」的工具，不是逐条翻译的模拟器。搜「S2Arm 模拟器」能找到这里，但真正决定体验的是你的设备、游戏和你愿不愿意走一遍出包流程。</p>
+
+<div class="rel"><h3>相关</h3><a href="docs.html">使用教程</a><a href="devices.html">设备要求</a><a href="compat.html">实测数据</a><a href="faq.html">问题排查</a></div>
+</main>
+
+<footer>
+  <div class="wrap foot-grid2">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><img src="assets/images/site-icon.svg" alt="S2Arm" width="26" height="26"><b>S2Arm</b></a>
+      <p>把你自己合法持有的 Switch 游戏重新编译成原生 ARM64，在 iPhone、iPad、Mac 与安卓上直接运行。</p>
+    </div>
+    <div class="foot-col">
+      <h4>产品</h4>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="compat.html">实测数据</a>
+      <a href="emulator.html">是模拟器吗</a>
+      <a href="changelog.html">版本记录</a>
+      <a href="blog.html">文章</a>
+    </div>
+    <div class="foot-col">
+      <h4>支持</h4>
+      <a href="faq.html">问题排查</a>
+      <a href="report.html">投诉与版权</a>
+      <a href="contact.html">联系我们</a>
+      <a href="https://github.com/jhaizhou-ops/S2Arm" rel="nofollow noopener" target="_blank">GitHub 仓库</a>
+    </div>
+    <div class="foot-col">
+      <h4>条款</h4>
+      <a href="privacy.html">隐私政策</a>
+      <a href="terms.html">使用条款</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="disclaim">S2Arm 免费开源，不接受捐赠；任何收费下载或「代装服务」都与项目无关。软件本身不附带游戏、密钥或系统固件，需要你自备合法持有的游戏与密钥。Nintendo Switch 为任天堂的商标，本站与任天堂无任何关联。© 2026 s2arm.cn</p>
+  </div>
+</footer>
+<div class="fab-stack">
+  <button class="fab to-top" id="to-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  </button>
+  <a class="fab fab-report" href="report.html" aria-label="投诉与版权" title="投诉与版权">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  </a>
+</div>
+<script src="assets/js/app.js?v=8" defer></script>
+</body>
+</html>

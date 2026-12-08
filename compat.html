@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2Arm - 实测数据：211 款普查与 95% 出包成功率</title>
+<meta name="description" content="S2Arm 实测数据与口径：211 款游戏普查、95% 一次出包成功率、4,700+ 局 iOS 真机测试，以及帧率、出包耗时与着色器修复的统计方式。">
+<meta name="theme-color" content="#ffffff">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://s2arm.cn/compat.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="S2Arm">
+<meta property="og:title" content="S2Arm - 实测数据：211 款普查与 95% 出包成功率">
+<meta property="og:description" content="S2Arm 实测数据与口径：211 款游戏普查、95% 一次出包成功率、4,700+ 局 iOS 真机测试，以及帧率、出包耗时与着色器修复的统计方式。">
+<meta property="og:url" content="https://s2arm.cn/compat.html">
+<meta property="og:image" content="https://s2arm.cn/assets/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="assets/images/site-icon.svg">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/images/favicon.png">
+<link rel="apple-touch-icon" href="assets/images/favicon.png">
+<link rel="stylesheet" href="assets/css/site.css?v=18">
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="assets/images/site-icon.svg" alt="S2Arm" width="28" height="28"><b>S2Arm</b></a>
+    <nav class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">排查</a>
+      <a href="compat.html" class="on">实测数据</a>
+      <a href="changelog.html">版本记录</a>
+      <a href="blog.html">文章</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="drawer">
+      <span class="bars"><span></span><span></span><span></span></span><span class="t">菜单</span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-mask" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="drawer-head">
+      <b>导航</b>
+      <button class="drawer-close" type="button" aria-label="关闭菜单" data-close>×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html">首页</a>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="faq.html">排查</a>
+      <a href="compat.html" class="on">实测数据</a>
+      <a href="changelog.html">版本记录</a>
+      <a href="blog.html">文章</a>
+    </nav>
+    <a class="btn primary drawer-dl" href="go/download/">下载启动器</a>
+    <p class="drawer-note">0.7.0 · 免费开源 · 游戏与密钥自备</p>
+  </aside>
+</div>
+
+<main class="wrap article">
+<span class="crumb"><a href="index.html">首页</a> / 实测数据</span>
+<h1>实测数据与口径</h1>
+<p class="meta">数据来自项目公开的验证记录 · 对应版本 0.7.0</p>
+
+<p>这一页把公开的测试数字和它们的统计口径放在一起。数字好看不重要，<strong>口径写清楚才重要</strong>——同一组数换个口径，结论可以完全相反。</p>
+
+<h2>规模验证</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>项目</th><th>数字</th><th>口径</th></tr></thead>
+<tbody>
+<tr><td>游戏普查</td><td class="num">211 款</td><td>完成普查的游戏数量</td></tr>
+<tr><td>一次出包成功率</td><td class="num">95%</td><td>上述游戏中首次出包即成功的比例</td></tr>
+<tr><td>iOS 真机测试</td><td class="num">4,700+ 局</td><td>在 iPhone / iPad 上实际跑完的游戏局数</td></tr>
+<tr><td>macOS 测试</td><td class="num">1,000+ 局</td><td>在 Mac 上实际跑完的游戏局数</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>从导入到出好包要多久</h2>
+<p>测试机是一台 16 GB 内存的 MacBook Air（M3），全程冷启动：</p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>游戏规模</th><th>原件大小</th><th>着色器数量</th><th>出包用时</th></tr></thead>
+<tbody>
+<tr><td>动作角色扮演</td><td class="num">23.5 GB</td><td class="num">1,222</td><td class="num">6.4 分钟</td></tr>
+<tr><td>生活模拟</td><td class="num">12.0 GB</td><td class="num">9,315</td><td class="num">8.6 分钟</td></tr>
+<tr><td>开放世界</td><td class="num">17.5 GB</td><td class="num">26,999</td><td class="num">34 分钟</td></tr>
+</tbody>
+</table>
+</div>
+<p>决定出包时间的不是游戏体积，而是<strong>着色器数量</strong>。17.5 GB 那款比 23.5 GB 还慢五倍，原因就在两万七千个着色器上。</p>
+
+<h2>真机帧率与能效</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>状态</th><th>帧率</th><th>单帧耗电</th></tr></thead>
+<tbody>
+<tr><td>手机未发热</td><td class="num">满 60 帧</td><td class="num">约 0.15 焦耳</td></tr>
+<tr><td>持续高负载、发热后</td><td class="num">37～43 帧</td><td class="num">约 0.15 焦耳</td></tr>
+</tbody>
+</table>
+</div>
+<p>发热后的降频是手机自己的温度策略，不是软件退化。同一个 0.15 焦耳的每帧耗电说明单位工作量的效率没变，帧率下降来自硬件频率限制。</p>
+
+<div class="shots"><figure class="wide"><img src="assets/images/metal-hud.webp" alt="Metal HUD 显示 macOS 上的帧率与 GPU 占用" loading="lazy" width="1600" height="940"><figcaption>Metal HUD 读到的实际帧率与 GPU 时间，排查掉帧先看这里</figcaption></figure></div>
+
+<h2>着色器：这个数字要看清口径</h2>
+<p>玩家诊断里收集到历史上有 <strong>26,809</strong> 个着色器在设备上编译失败。除去 278 个本身已损坏、读不成着色器的输入，其余 <strong>26,531 个现在全部能编出</strong>。</p>
+<div class="note"><b>口径说明：</b>这个比例只算「玩家诊断里历史上编译失败过」的着色器，<strong>不是全部着色器的覆盖率</strong>。剩下的 98 个里，91 个是抓取时读错了内存、本来就不是着色器（抓取逻辑已修），另外 7 个已根修。把这组数字说成「覆盖率 99%」是错的。</div>
+
+<h2>0.6.0 的修复规模</h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>项目</th><th>数量</th><th>口径</th></tr></thead>
+<tbody>
+<tr><td>修复合入</td><td class="num">344 项</td><td>0.5.0 发布后合入 main 的修复提交</td></tr>
+<tr><td>玩家反馈处理</td><td class="num">156 条</td><td>0.5.0 发布后关闭的反馈帖</td></tr>
+<tr><td>社区贡献合入</td><td class="num">126 份</td><td>来自玩家与开发者的 PR</td></tr>
+<tr><td>GPU 渲染耗时</td><td class="num">−50%</td><td>延迟光照场景，4.8–5.9 ms → 2.7 ms</td></tr>
+<tr><td>出包内存峰值</td><td class="num">−35%</td><td>大型游戏出包时的内存峰值</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="rel"><h3>相关</h3><a href="devices.html">设备要求</a><a href="changelog.html">版本记录</a><a href="faq.html">问题排查</a></div>
+</main>
+
+<footer>
+  <div class="wrap foot-grid2">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><img src="assets/images/site-icon.svg" alt="S2Arm" width="26" height="26"><b>S2Arm</b></a>
+      <p>把你自己合法持有的 Switch 游戏重新编译成原生 ARM64，在 iPhone、iPad、Mac 与安卓上直接运行。</p>
+    </div>
+    <div class="foot-col">
+      <h4>产品</h4>
+      <a href="docs.html">使用教程</a>
+      <a href="devices.html">设备要求</a>
+      <a href="compat.html">实测数据</a>
+      <a href="emulator.html">是模拟器吗</a>
+      <a href="changelog.html">版本记录</a>
+      <a href="blog.html">文章</a>
+    </div>
+    <div class="foot-col">
+      <h4>支持</h4>
+      <a href="faq.html">问题排查</a>
+      <a href="report.html">投诉与版权</a>
+      <a href="contact.html">联系我们</a>
+      <a href="https://github.com/jhaizhou-ops/S2Arm" rel="nofollow noopener" target="_blank">GitHub 仓库</a>
+    </div>
+    <div class="foot-col">
+      <h4>条款</h4>
+      <a href="privacy.html">隐私政策</a>
+      <a href="terms.html">使用条款</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="disclaim">S2Arm 免费开源，不接受捐赠；任何收费下载或「代装服务」都与项目无关。软件本身不附带游戏、密钥或系统固件，需要你自备合法持有的游戏与密钥。Nintendo Switch 为任天堂的商标，本站与任天堂无任何关联。© 2026 s2arm.cn</p>
+  </div>
+</footer>
+<div class="fab-stack">
+  <button class="fab to-top" id="to-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  </button>
+  <a class="fab fab-report" href="report.html" aria-label="投诉与版权" title="投诉与版权">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  </a>
+</div>
+<script src="assets/js/app.js?v=8" defer></script>
+</body>
+</html>
